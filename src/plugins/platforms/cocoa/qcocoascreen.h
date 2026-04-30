@@ -47,6 +47,8 @@ public:
     static NSScreen *nativeScreenForDisplayId(CGDirectDisplayID displayId);
     NSScreen *nativeScreen() const;
 
+    bool isOnline() const;
+
     bool requestUpdate();
     void deliverUpdateRequests();
     bool isRunningDisplayLink() const;
@@ -74,7 +76,6 @@ private:
     void update(CGDirectDisplayID displayId);
     void remove();
 
-    bool isOnline() const;
     bool isMirroring() const;
 
     CGDirectDisplayID m_displayId = kCGNullDirectDisplay;
